@@ -75,13 +75,11 @@ Multiplies a one-dimensional ndarray by a scalar constant.
 
 ```javascript
 var vector = require( '@stdlib/ndarray-vector-ctor' );
-var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
 
 var x = vector( [ 1.0, 2.0, 3.0, 4.0, 5.0 ], 'generic' );
 
-var alpha = scalar2ndarray( 5.0, {
-    'dtype': 'generic'
-});
+var alpha = new GenericTensor0D( 5.0 );
 
 var y = gscal( [ x, alpha ] );
 // returns <ndarray>[ 5.0, 10.0, 15.0, 20.0, 25.0 ]
@@ -115,7 +113,7 @@ The function has the following parameters:
 
 ```javascript
 var discreteUniform = require( '@stdlib/random-discrete-uniform' );
-var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+var GenericTensor0D = require( '@stdlib/ndarray-tensor0d-generic' );
 var ndarray2array = require( '@stdlib/ndarray-to-array' );
 var gscal = require( '@stdlib/blas-base-ndarray-gscal' );
 
@@ -126,7 +124,7 @@ var opts = {
 var x = discreteUniform( [ 10 ], 0, 100, opts );
 console.log( ndarray2array( x ) );
 
-var alpha = scalar2ndarray( 5.0, opts );
+var alpha = new GenericTensor0D( 5.0 );
 
 var out = gscal( [ x, alpha ] );
 console.log( ndarray2array( out ) );
